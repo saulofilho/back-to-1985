@@ -1,0 +1,312 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Back to 1985 — mood board</title>
+<style>
+  :root{
+    --k:#000; --w:#fff;
+    --ega-blue:#0000aa; --ega-lblue:#5555ff; --ega-yellow:#ffff55; --ega-cyan:#55ffff;
+    --ega-magenta:#ff55ff; --ega-lgray:#aaaaaa;
+    --dither: repeating-conic-gradient(#000 0 25%, #fff 0 50%) 0 0/2px 2px;
+    --mono: "Menlo","Consolas","Courier New",monospace;
+  }
+  *{box-sizing:border-box}
+  html{background:#fff;color:#000}
+  body{margin:0;font:14px/1.5 var(--mono);-webkit-font-smoothing:none}
+  img{image-rendering:pixelated;display:block;max-width:100%}
+  a{color:inherit}
+
+  /* ---- boot-style header (EGA) ---- */
+  .boot{background:var(--ega-blue);color:var(--ega-yellow);padding:48px 6vw 40px}
+  .boot h1{font-size:clamp(40px,8vw,96px);letter-spacing:.06em;margin:0;line-height:1;
+    text-shadow:4px 4px 0 var(--ega-lblue)}
+  .boot h1 span{color:var(--ega-cyan)}
+  .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+  #wordmark{display:block;image-rendering:pixelated;max-width:100%}
+  .welcome{color:var(--ega-cyan);font-size:18px;margin-top:14px;letter-spacing:.05em}
+  .boot p{color:var(--w);max-width:56ch;font-size:16px;margin:20px 0 0}
+  .boot p b{color:var(--ega-magenta);font-weight:normal}
+  .boot .tiles{display:flex;gap:6px;margin-top:28px}
+  .boot .tiles i{width:44px;height:28px;border:3px solid var(--ega-yellow);display:block}
+  .boot .tiles i:nth-child(2){background:var(--ega-cyan)}
+  .boot .tiles i:nth-child(3){background:var(--ega-magenta)}
+  .boot .tiles i:nth-child(4){background:var(--ega-lblue)}
+
+  section{padding:44px 6vw;border-top:3px solid #000}
+  section h2{font-size:15px;letter-spacing:.2em;margin:0 0 6px;font-weight:bold}
+  section h2::before{content:"■ "}
+  section .lede{margin:0 0 24px;max-width:70ch}
+
+  /* ---- the 640x350 desktop mock ---- */
+  .stage{padding-bottom:8px}
+  .screen-wrap{width:1280px;height:700px;max-width:100%}
+  .screen{width:640px;height:350px;transform:scale(var(--s,2));transform-origin:0 0;position:relative;
+    background:#fff;outline:1px solid #000;font:12px/14px var(--mono);overflow:hidden;cursor:default}
+  .win{position:absolute;border:1px solid #000;background:#fff;display:flex;flex-direction:column}
+  .title{height:15px;background:#000;color:#fff;display:flex;align-items:center;justify-content:center;
+    position:relative;font-size:11px;flex:none}
+  .title::before,.title::after{content:"";position:absolute;top:2px;width:11px;height:10px;background:#fff;
+    box-shadow:inset 0 0 0 1px #000}
+  .title::before{left:2px;background:linear-gradient(#000,#000) center/7px 1px no-repeat,#fff}
+  .title::after{right:2px;background:linear-gradient(135deg,#fff 45%,#000 45% 55%,#fff 55%)}
+  .menu{height:14px;border-bottom:1px solid #000;font-size:11px;line-height:14px;padding:0 4px;
+    display:flex;gap:12px;flex:none}
+  .menu .on{background:#000;color:#fff;padding:0 3px;margin:0 -3px}
+  .body{flex:1;position:relative;overflow:hidden;display:flex}
+  .content{flex:1;padding:3px 5px;font-size:11px;line-height:13px;white-space:pre;overflow:hidden}
+  .vs{width:14px;border-left:1px solid #000;flex:none;display:flex;flex-direction:column;
+    background:var(--dither)}
+  .vs b{height:13px;background:#fff;border-bottom:1px solid #000;display:grid;place-items:center;font-size:8px;line-height:1}
+  .vs b:last-child{margin-top:auto;border-top:1px solid #000;border-bottom:0}
+  .vs i{height:12px;background:#fff;border-top:1px solid #000;border-bottom:1px solid #000;margin-top:30px}
+  .strip{position:absolute;left:0;right:0;bottom:0;height:30px;background:var(--dither);border-top:1px solid #000;
+    display:flex;gap:10px;align-items:center;padding:0 8px}
+  .ico{width:30px;height:22px;background:#fff;border:1px solid #000;display:grid;place-items:center;font-size:9px}
+  .ico.sel{background:#000;color:#fff}
+  .drop{position:absolute;background:#fff;border:1px solid #000;box-shadow:2px 2px 0 #000;font-size:11px;
+    line-height:14px;padding:2px 0;min-width:96px}
+  .drop div{padding:0 8px}
+  .drop .hi{background:#000;color:#fff}
+  .drop .dim{color:#fff;text-shadow:0 0 0 #000;background:repeating-linear-gradient(90deg,transparent 0 1px,transparent 1px 2px)}
+  .drop hr{border:0;border-top:1px solid #000;margin:2px 0}
+  .dialog{position:absolute;background:#fff;border:3px double #000;outline:2px solid #000;padding:8px 10px;
+    font-size:11px;line-height:14px}
+  .btn{display:inline-block;border:1px solid #000;border-radius:5px;padding:0 10px;margin-left:6px}
+  .btn.def{outline:2px solid #000;outline-offset:1px}
+  .field{display:inline-block;border:1px solid #000;width:44px;height:13px;vertical-align:middle;margin-left:4px}
+  .caption{position:absolute;background:#000;color:#fff;padding:7px 10px;font-size:11px;line-height:15px;
+    border:2px solid #fff;outline:1px solid #000}
+
+  /* ---- references ---- */
+  .refs{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:22px}
+  .refs figure{margin:0;border:2px solid #000}
+  .refs figcaption{border-top:2px solid #000;padding:6px 9px;font-size:12px;line-height:1.45}
+  .refs .missing{aspect-ratio:576/360;display:grid;place-items:center;background:var(--dither);font-size:12px}
+  .refs .missing span{background:#fff;border:2px solid #000;padding:4px 8px}
+  .refs figcaption b{display:block;font-size:11px;letter-spacing:.12em}
+
+  /* ---- swatches ---- */
+  .sw{display:grid;grid-template-columns:repeat(auto-fill,minmax(130px,1fr));gap:14px}
+  .sw div{border:2px solid #000}
+  .sw div i{display:block;height:70px;border-bottom:2px solid #000}
+  .sw div span{display:block;padding:5px 8px;font-size:12px}
+  .sub{margin:28px 0 10px;font-size:12px;letter-spacing:.15em}
+
+  .pat i{image-rendering:pixelated}
+  .rules{counter-reset:r;list-style:none;padding:0;margin:0;display:grid;
+    grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:14px}
+  .rules li{border:2px solid #000;padding:10px 12px 12px;counter-increment:r}
+  .rules li::before{content:counter(r,decimal-leading-zero);display:block;background:#000;color:#fff;
+    width:max-content;padding:0 6px;margin-bottom:6px}
+  .no{background:var(--ega-blue);color:var(--w)}
+  .no h2{color:var(--ega-yellow)}
+  .no .rules li{border-color:var(--ega-yellow)}
+  .no .rules li::before{background:var(--ega-yellow);color:var(--ega-blue)}
+  footer{border-top:3px solid #000;padding:20px 6vw 40px;font-size:12px}
+</style>
+</head>
+<body>
+
+<header class="boot">
+  <h1 class="sr">Back to 1985</h1>
+  <canvas id="wordmark" aria-hidden="true"></canvas>
+  <div class="welcome">Welcome to BT1985.EXE . . .</div>
+  <p>Mood board for an <b>ode</b> to the 1985 windowing environment: a new system, built
+    from scratch for the browser, that follows the rules of that era — tiled windows, 640 × 350,
+    black and white on the desktop and EGA blue at boot.</p>
+  <div class="tiles"><i></i><i></i><i></i><i></i></div>
+</header>
+
+<section>
+  <h2>THE DESKTOP — 640 × 350 SKETCH</h2>
+  <p class="lede">Three windows share the screen without overlapping. Only the open menu, the
+    dialog and the caption float. At the bottom, the dithered strip holds the minimized apps.
+    The font here is a stand-in; the final one is the hand-drawn 6 × 13 bitmap font in src/font.js.</p>
+  <div class="stage"><div class="screen-wrap"><div class="screen">
+
+    <div class="win" style="left:0;top:0;width:321px;height:321px">
+      <div class="title">Executive — C:\WORKS</div>
+      <div class="menu"><span>File</span><span class="on">View</span><span>Special</span></div>
+      <div class="body">
+        <div class="content"><span style="background:#000;color:#fff"> A </span>  <span style="border:1px solid #000"> B </span>  <span style="border:1px solid #000"> C </span>   C:\WORKS
+
+CALENDAR.CAL   PIE.PIC
+CLOCK.EXE      README.TXT
+<span style="background:#000;color:#fff">CONTACTS.CRD</span>   REVERSI.EXE
+EXEC.EXE       SALES.TXT
+LETTERS.WRI    SKETCH.PIC
+NOTES.TXT      TOUR.EXE</div>
+        <div class="vs"><b>▲</b><i></i><b>▼</b></div>
+      </div>
+      <div class="drop" style="left:40px;top:29px">
+        <div>✓ Short</div><div class="hi">  Long</div><hr><div>  All</div><div>  Partial…</div>
+        <hr><div>✓ By Name</div><div>  By Date</div><div>  By Size</div>
+      </div>
+    </div>
+
+    <div class="win" style="left:320px;top:0;width:320px;height:161px">
+      <div class="title">Notepad — NOTES.TXT</div>
+      <div class="menu"><span>File</span><span>Edit</span><span>Search</span></div>
+      <div class="body">
+        <div class="content">December 8
+
+Windows side by side, like tiles.
+Nothing hides behind anything.
+Everything fits on the wall.▌</div>
+        <div class="vs"><b>▲</b><i></i><b>▼</b></div>
+      </div>
+    </div>
+
+    <div class="win" style="left:320px;top:160px;width:320px;height:161px">
+      <div class="title">Clock</div>
+      <div class="body" style="display:grid;place-items:center">
+        <svg width="140" height="120" viewBox="0 0 140 120" shape-rendering="crispEdges">
+          <g fill="#000">
+            <rect x="68" y="4" width="4" height="6"/><rect x="68" y="110" width="4" height="6"/>
+            <rect x="12" y="58" width="6" height="4"/><rect x="122" y="58" width="6" height="4"/>
+            <rect x="97" y="12" width="3" height="3"/><rect x="113" y="31" width="3" height="3"/>
+            <rect x="113" y="86" width="3" height="3"/><rect x="97" y="104" width="3" height="3"/>
+            <rect x="40" y="104" width="3" height="3"/><rect x="24" y="86" width="3" height="3"/>
+            <rect x="24" y="31" width="3" height="3"/><rect x="40" y="12" width="3" height="3"/>
+          </g>
+          <polygon points="70,60 66,58 98,28 72,62" fill="#000"/>
+          <polygon points="70,60 68,62 44,84 72,58" fill="#000"/>
+          <line x1="70" y1="60" x2="104" y2="76" stroke="#000"/>
+        </svg>
+      </div>
+    </div>
+
+    <div class="dialog" style="left:196px;top:96px;width:280px">
+      Start page numbers at: <span class="field"></span><br><br>
+      Left margin: <span class="field"></span> &nbsp; Right: <span class="field"></span>
+      <div style="text-align:right;margin-top:8px"><span class="btn def">Ok</span><span class="btn">Cancel</span></div>
+    </div>
+
+    <div class="caption" style="left:40px;top:222px;width:210px">One glance at the icons shows
+      what is running.</div>
+
+    <div class="strip">
+      <div class="ico">CAL</div><div class="ico">123</div><div class="ico sel">CRD</div>
+      <div class="ico">PNT</div><div class="ico">TRM</div>
+    </div>
+  </div></div></div>
+</section>
+
+<section>
+  <h2>REFERENCES — FROM THE 1985 DEMO</h2>
+  <p class="lede">Frames from the <em>Windows 1.0 Features Demo</em>. They are a reference for
+    visual language, not a source of assets: nothing here is copied into the system The frames
+    live only on the author's machine; they are not part of the repository.</p>
+  <div class="refs">
+    <figure><img src="refs/010_00m48.04s.png" alt=""><figcaption><b>TILES</b>Four windows share the screen; the black caption is the only thing on top.</figcaption></figure>
+    <figure><img src="refs/011_00m59.40s.png" alt=""><figcaption><b>CALENDAR + CALCULATOR</b>Small apps living side by side. Titles always centred.</figcaption></figure>
+    <figure><img src="refs/038_06m05.60s.png" alt=""><figcaption><b>THE SHELL</b>File list in columns, drives on top. Becomes our "Executive".</figcaption></figure>
+    <figure><img src="refs/033_04m47.72s.png" alt=""><figcaption><b>DROP-DOWN MENU</b>Items with ellipses, separators, inverse-video highlight.</figcaption></figure>
+    <figure><img src="refs/034_05m11.80s.png" alt=""><figcaption><b>DIALOG</b>Thick double border, rectangular fields, rounded buttons; Ok gets an extra outline.</figcaption></figure>
+    <figure><img src="refs/035_05m23.04s.png" alt=""><figcaption><b>ICON STRIP</b>Dithered footer holding the minimized programs.</figcaption></figure>
+    <figure><img src="refs/027_03m49.12s.png" alt=""><figcaption><b>PAINT</b>Tool palette in a grid; the pie chart is the Phase 4 challenge.</figcaption></figure>
+    <figure><img src="refs/041_06m43.20s.png" alt=""><figcaption><b>CARDFILE</b>Cascading stacked cards — the only "overlap" inside an app.</figcaption></figure>
+    <figure><img src="refs/043_07m04.52s.png" alt=""><figcaption><b>CALCULATOR</b>Dithered background, keys as little boxes, display on top.</figcaption></figure>
+    <figure><img src="refs/044_07m12.64s.png" alt=""><figcaption><b>CLOCK</b>Polygon hands and square ticks, no numerals.</figcaption></figure>
+    <figure><img src="refs/003_00m15.04s.png" alt=""><figcaption><b>EGA OPENING</b>Deep blue, yellow text, drawn monitors. Basis for the boot and the Tour.</figcaption></figure>
+    <figure><img src="refs/017_02m01.92s.png" alt=""><figcaption><b>TOUR COLOURS</b>EGA light blue, cyan and magenta for the colour cards.</figcaption></figure>
+    <figure><img src="refs/024_03m12.56s.png" alt=""><figcaption><b>DIAGRAM CARD</b>Text, a mini document and coloured arrows — the language of the Tour slides.</figcaption></figure>
+    <figure><img src="refs/039_06m16.80s.png" alt=""><figcaption><b>CALENDAR DAY</b>Column of hours, line per appointment, navigation arrows.</figcaption></figure>
+    <figure><img src="refs/042_06m53.44s.png" alt=""><figcaption><b>TERMINAL</b>Plain-text quote table; candidate for an offline "network" in the Tour.</figcaption></figure>
+    <figure><img src="refs/040_06m32.16s.png" alt=""><figcaption><b>NOTEPAD</b>A whole window of monospaced text.</figcaption></figure>
+    <figure><img src="refs/051_07m51.40s.png" alt=""><figcaption><b>CLOSING</b>Line illustration, no fills — the style for the credits.</figcaption></figure>
+  </div>
+</section>
+
+<section>
+  <h2>PALETTE</h2>
+  <p class="lede">Two palettes, never mixed. Values sampled from the frames and snapped to the
+    EGA grid.</p>
+  <div class="sub">DESKTOP — 1 BIT + DITHER</div>
+  <div class="sw pat">
+    <div><i style="background:#000"></i><span>black #000000</span></div>
+    <div><i style="background:#fff"></i><span>white #FFFFFF</span></div>
+    <div><i style="background:var(--dither)"></i><span>grey 50 % (1 px checker)</span></div>
+    <div><i style="background:repeating-conic-gradient(#000 0 25%,#fff 0 100%) 0 0/2px 2px"></i><span>grey 25 %</span></div>
+    <div><i style="background:repeating-linear-gradient(45deg,#000 0 1px,#fff 1px 4px)"></i><span>hatch (Paint)</span></div>
+  </div>
+  <div class="sub">BOOT AND TOUR — EGA</div>
+  <div class="sw">
+    <div><i style="background:#0000aa"></i><span>blue #0000AA</span></div>
+    <div><i style="background:#5555ff"></i><span>light blue #5555FF</span></div>
+    <div><i style="background:#ffff55"></i><span>yellow #FFFF55</span></div>
+    <div><i style="background:#55ffff"></i><span>cyan #55FFFF</span></div>
+    <div><i style="background:#ff55ff"></i><span>magenta #FF55FF</span></div>
+    <div><i style="background:#aaaaaa"></i><span>grey #AAAAAA</span></div>
+  </div>
+</section>
+
+<section>
+  <h2>RULES</h2>
+  <p class="lede">What the system never breaks.</p>
+  <ol class="rules">
+    <li>640 × 350 logical screen, integer scaling only. No anti-aliasing, no sub-pixel.</li>
+    <li>Tile, never stack. Only dialogs, open menus and captions float.</li>
+    <li>1-bit desktop; colour only at boot and in the Tour.</li>
+    <li>Centred titles on a black bar; per-window menus, opened by click or Alt.</li>
+    <li>Everything works from the keyboard too: Tab switches window, arrows navigate.</li>
+    <li>Font, icons, logo and texts drawn and written for the project.</li>
+  </ol>
+</section>
+
+<section class="no">
+  <h2>WHAT NOT TO DO</h2>
+  <ol class="rules">
+    <li>No Microsoft logo, name or original font in the UI.</li>
+    <li>No soft shadows, modern rounded corners or transparency.</li>
+    <li>No overlapping windows "because it is handier" — that is Windows 2.</li>
+    <li>No copying the demo's lines in the Tour: keep the pacing, write our own words.</li>
+  </ol>
+</section>
+
+<footer>Back to 1985 — phase 0 · plan in <a href="../PLAN.md">PLAN.md</a> · reference: <em>Windows 1.0 Features Demo</em> (1985), YouTube xiKwErpPwMs.</footer>
+<script>
+  // Reference frames are kept out of the public repo: show a placeholder when one is missing.
+  document.querySelectorAll('.refs img').forEach(img => {
+    const swap = () => { const d = document.createElement('div'); d.className = 'missing';
+      d.innerHTML = '<span>frame kept locally</span>'; img.replaceWith(d); };
+    if (img.complete && !img.naturalWidth) swap(); else img.addEventListener('error', swap);
+  });
+  // integer scale when it fits (2x, 3x); otherwise shrink to the column width
+  const wrap=document.querySelector('.screen-wrap'), scr=document.querySelector('.screen');
+  function fit(){const w=wrap.parentElement.clientWidth; let s=Math.floor(w/640);
+    s = s>=2 ? Math.min(s,3) : w/640; scr.style.setProperty('--s',s);
+    wrap.style.width=640*s+'px'; wrap.style.height=350*s+'px';}
+  addEventListener('resize',fit); fit();
+</script>
+<script>
+  // Our own 6x7 bitmap glyphs (2-px stems, the chunky 1985 PC look). Not taken from any font.
+  const G={
+    B:["111110","110011","110011","111110","110011","110011","111110"],
+    A:["011110","110011","110011","111111","110011","110011","110011"],
+    C:["011111","110000","110000","110000","110000","110000","011111"],
+    K:["110011","110110","111100","111000","111100","110110","110011"],
+    T:["111111","001100","001100","001100","001100","001100","001100"],
+    O:["011110","110011","110011","110011","110011","110011","011110"],
+    "1":["001100","011100","111100","001100","001100","001100","111111"],
+    "9":["011110","110011","110011","011111","000011","000110","011100"],
+    "8":["011110","110011","110011","011110","110011","110011","011110"],
+    "5":["111111","110000","111110","000011","000011","110011","011110"],
+    " ":["000","000","000","000","000","000","000"]};
+  function wordmark(){
+    const text="BACK TO 1985", cv=document.getElementById('wordmark'), gap=1, sh=1;
+    const w=[...text].reduce((a,c)=>a+G[c][0].length+gap,0)-gap+sh, h=7+sh;
+    const avail=cv.parentElement.clientWidth;
+    const px=Math.max(2,Math.min(12,Math.floor(avail/w)));   // integer pixel size
+    cv.width=w*px; cv.height=h*px; const g=cv.getContext('2d');
+    const draw=(ox,oy,col)=>{g.fillStyle=col;let x=0;
+      for(const c of text){G[c].forEach((row,y)=>[...row].forEach((b,i)=>{
+        if(b==="1")g.fillRect((x+i+ox)*px,(y+oy)*px,px,px)}));x+=G[c][0].length+gap}};
+    draw(sh,sh,'#5555ff'); draw(0,0,'#ffff55');
+  }
+  addEventListener('resize',wordmark); wordmark();
+</script>
+</body>
+</html>
