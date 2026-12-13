@@ -1,30 +1,7 @@
-// A read-only text window with word wrap and a working scroll bar.
+// A read-only text window with word wrap and a working scroll bar. Opens .TXT, .BAT, .INI.
 // Notepad (Phase 3) will grow from this.
 import { LINE } from '../font.js';
 import { vscroll, scrollHit, SB } from '../ui.js';
-
-export const README = `BACK TO 1985
-
-An ode to the 1985 windowing desktop, built from scratch for the browser.
-
-Windows never overlap here. Each new window takes its share of the wall, like a tile. Only menus and dialogs float on top.
-
-THE MOUSE
-- Click a menu name to open it, then click an item. Or press, slide and release.
-- The box at the left of a title bar holds the Control menu: Icon, Zoom, Close.
-- The box at the right zooms a window to the whole wall, and back.
-- Double-click an icon at the bottom to bring its window back.
-- Double-click a program in the Executive to run it.
-
-THE KEYBOARD
-- Tab and Shift+Tab move between windows.
-- Alt or F10 opens the menu bar. Arrows move, Enter chooses, Esc closes.
-- In the Executive, arrows pick a file and Enter runs it.
-- In this window, arrows, Page Up and Page Down scroll.
-
-This is version 0.1: the core of the system. The other programs arrive in later versions.
-
-Inspired by the Windows 1.0 Features Demo (1985). Not affiliated with Microsoft. The type, icons and words here were made for this project.`;
 
 function wrap(text, cols) {
   const out = [];

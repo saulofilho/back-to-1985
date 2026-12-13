@@ -3,7 +3,8 @@ import { Gfx, W, H } from './gfx.js';
 import { WM } from './wm.js';
 import { Executive } from './apps/executive.js';
 import { Clock } from './apps/clock.js';
-import { Reader, README } from './apps/reader.js';
+import { Reader } from './apps/reader.js';
+import { fs } from './fs.js';
 
 const cv = document.getElementById('screen');
 const g = new Gfx(cv);
@@ -12,7 +13,7 @@ let wm;
 function boot() {
   wm = new WM(g, boot);
   const exec = wm.open(new Executive());
-  wm.open(new Reader('README.TXT', README));
+  wm.open(new Reader('README.TXT', fs.read('A:\\README.TXT')));
   wm.open(new Clock());
   wm.focus(exec);
   window.wm = wm; // handy from the console

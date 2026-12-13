@@ -55,11 +55,13 @@ export class Gfx {
     this.vline(x, y + 2, h - 4, col); this.vline(x + w - 1, y + 2, h - 4, col);
     for (const [px, py] of [[x + 1, y + 1], [x + w - 2, y + 1], [x + 1, y + h - 2], [x + w - 2, y + h - 2]]) this.fill(px, py, 1, 1, col);
   }
-  text(s, x, y, col = 'k', scale = 1) {
+  // bold = the 1985 trick: strike each glyph twice, one pixel apart.
+  text(s, x, y, col = 'k', scale = 1, bold = false) {
     const a = this.font[col], q = this.idx.get('?');
     for (const ch of s) {
       const i = this.idx.get(ch) ?? q;
       this.g.drawImage(a, i * ADV, 0, ADV, LINE, x, y, ADV * scale, LINE * scale);
+      if (bold) this.g.drawImage(a, i * ADV, 0, ADV, LINE, x + scale, y, ADV * scale, LINE * scale);
       x += ADV * scale;
     }
   }

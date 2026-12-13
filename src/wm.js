@@ -168,21 +168,45 @@ export class WM {
   }
 
   // ---- dialogs ---------------------------------------------------------
-  dialog({ lines, buttons = ['Ok', 'Cancel'], def = 0, cancel = buttons.length - 1, onClose }) {
+  // field: optional one-line text box, { value, width (chars), upper (default true) }.
+  // onClose(buttonIndex, fieldValue).
+  dialog({ lines, field, buttons = ['Ok', 'Cancel'], def = 0, cancel = buttons.length - 1, onClose }) {
     this.menu = null;
-    this.dlg = { lines, buttons, focus: def, cancel, onClose, pressed: -1 };
+    const f = field && { upper: true, ...field, caret: (field.value || '').length };
+    if (f) { f.value ||= ''; f.width ||= 30; }
+    this.dlg = { lines, field: f, buttons, focus: def, cancel, onClose, pressed: -1 };
     this.dirty = true;
   }
   alert(lines, onClose) { this.dialog({ lines, buttons: ['Ok'], onClose }); }
-  dlgClose(i) { const d = this.dlg; this.dlg = null; this.dirty = true; d.onClose?.(i); }
+  dlgClose(i) { const d = this.dlg; this.dlg = null; this.dirty = true; d.onClose?.(i, d.field?.value.trim()); }
   dlgGeom() {
     const d = this.dlg, bws = d.buttons.map(b => Math.max(52, tw(b) + 20));
     const bw = bws.reduce((a, b) => a + b, 0) + 10 * (bws.length - 1);
-    const w = Math.max(...d.lines.map(tw), bw) + 40, h = d.lines.length * LINE + 54;
+    const fw = d.field ? d.field.width * 6 + 8 : 0;
+    const w = Math.max(...d.lines.map(tw), bw, fw) + 40, h = d.lines.length * LINE + 54 + (d.field ? 22 : 0);
     const x = (W - w) >> 1, y = ((H - STRIP) - h) >> 1;
     let bx = bws.length === 1 ? x + ((w - bw) >> 1) : x + w - 20 - bw;
     const btns = bws.map(b => { const r = { x: bx, y: y + h - 31, w: b, h: 17 }; bx += b + 10; return r; });
-    return { x, y, w, h, btns };
+    const field = d.field ? { x: x + 20, y: y + 14 + d.lines.length * LINE, w: fw, h: 16 } : null;
+    return { x, y, w, h, btns, field };
+  }
+  // First character of the field that is visible (the field scrolls to keep the caret in view).
+  fieldOffset(f) { return Math.max(0, f.caret - f.width + 1); }
+  fieldKey(e) {
+    const f = this.dlg.field, k = e.key, v = f.value;
+    if (k.length === 1 && !e.ctrlKey && !e.metaKey && !e.altKey) {
+      if (v.length >= 64) return true;
+      const c = f.upper ? k.toUpperCase() : k;
+      f.value = v.slice(0, f.caret) + c + v.slice(f.caret); f.caret++;
+    } else if (k === 'Backspace') { if (f.caret > 0) { f.value = v.slice(0, f.caret - 1) + v.slice(f.caret); f.caret--; } }
+    else if (k === 'Delete') f.value = v.slice(0, f.caret) + v.slice(f.caret + 1);
+    else if (k === 'ArrowLeft') f.caret = Math.max(0, f.caret - 1);
+    else if (k === 'ArrowRight') f.caret = Math.min(v.length, f.caret + 1);
+    else if (k === 'Home') f.caret = 0;
+    else if (k === 'End') f.caret = v.length;
+    else return false;
+    this.dirty = true;
+    return true;
   }
 
   // ---- input -----------------------------------------------------------
@@ -190,8 +214,10 @@ export class WM {
     this.mouse.down = true; this.dirty = true;
     if (this.ended) return this.restart();
     if (this.dlg) {
-      const i = this.dlgGeom().btns.findIndex(b => inside(b, x, y));
+      const q = this.dlgGeom(), f = this.dlg.field;
+      const i = q.btns.findIndex(b => inside(b, x, y));
       if (i >= 0) { this.dlg.pressed = i; this.dlg.focus = i; }
+      else if (f && inside(q.field, x, y)) f.caret = Math.min(f.value.length, this.fieldOffset(f) + Math.round((x - q.field.x - 4) / 6));
       return;
     }
     const now = performance.now();
@@ -265,7 +291,9 @@ export class WM {
     const k = e.key;
     if (this.dlg) {
       const d = this.dlg, n = d.buttons.length;
-      if (k === 'Enter' || k === ' ') this.dlgClose(d.focus);
+      if (k === 'Enter' && d.field) this.dlgClose(0);
+      else if (d.field && k !== 'Enter' && k !== 'Escape' && k !== 'Tab' && this.fieldKey(e)) return true;
+      else if (k === 'Enter' || k === ' ') this.dlgClose(d.focus);
       else if (k === 'Escape') this.dlgClose(d.cancel);
       else if (k === 'Tab' || k === 'ArrowRight' || k === 'ArrowLeft') {
         const back = k === 'ArrowLeft' || (k === 'Tab' && e.shiftKey);
@@ -384,6 +412,12 @@ export class WM {
     g.fill(q.x + 2, q.y + 2, q.w - 4, q.h - 4, 'w');
     g.rect(q.x + 3, q.y + 3, q.w - 6, q.h - 6);
     d.lines.forEach((l, i) => g.text(l, q.x + 20, q.y + 12 + i * LINE));
+    if (q.field) {
+      const f = d.field, r = q.field, off = this.fieldOffset(f);
+      g.rect(r.x, r.y, r.w, r.h);
+      g.text(f.value.slice(off, off + f.width), r.x + 4, r.y + 2);
+      g.vline(r.x + 4 + (f.caret - off) * 6 - 1, r.y + 2, LINE);
+    }
     q.btns.forEach((b, i) => {
       const pressed = d.pressed === i, label = d.buttons[i];
       g.fill(b.x + 1, b.y + 1, b.w - 2, b.h - 2, pressed ? 'k' : 'w');
