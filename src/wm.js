@@ -210,8 +210,14 @@ export class WM {
   }
 
   // ---- input -----------------------------------------------------------
+  // A layer takes the input first: the boot screen, the credits and the Tour.
+  // { full, draw(g), key(e), down(x, y), tick() }; full ones hide the desktop.
+  setLayer(l) { this.layer = l; this.menu = null; this.dirty = true; }
+  // Real input is held back while a layer is up, except the Tour's own events.
+  get blocked() { return !!this.layer && !this.layer.passing; }
   down(x, y, shift = false) {
     this.mouse.down = true; this.dirty = true;
+    if (this.blocked) { this.layer.down?.(x, y); return; }
     if (this.ended) return this.restart();
     if (this.dlg) {
       const q = this.dlgGeom(), f = this.dlg.field;
@@ -251,12 +257,18 @@ export class WM {
     }
   }
   move(x, y) {
+    if (this.layer?.pointer && !this.layer.passing) return; // the Tour drives its own pointer
     Object.assign(this.mouse, { x, y, in: x >= 0 && y >= 0 && x < W && y < H });
     this.dirty = true;
+    if (this.blocked) return;
     if (this.menu) {
+      // Inside the open drop-down its items win, even where it covers the menu bar
+      // (the Control menu drops over its own window's bar).
+      const i = this.itemAt(x, y);
+      if (i !== null) { this.menu.hover = i; return; }
       const l = this.labelAt(x, y);
       if (l && l.win === this.menu.win && l.index !== this.menu.index) this.openMenu(l.win, l.index);
-      else { const i = this.itemAt(x, y); this.menu.hover = i ?? -1; }
+      else this.menu.hover = -1;
       return;
     }
     const w = this.drag;
@@ -267,6 +279,7 @@ export class WM {
   }
   up(x, y) {
     this.mouse.down = false; this.dirty = true;
+    if (this.blocked) return;
     if (this.dlg) {
       const d = this.dlg, b = this.dlgGeom().btns[d.pressed];
       d.pressed = -1;
@@ -283,11 +296,12 @@ export class WM {
     if (w?.rect) { const c = this.chrome(w); w.app.onMouse?.('up', x - c.client.x, y - c.client.y, {}); }
   }
   wheel(x, y, dir) {
-    if (this.dlg || this.menu) return;
+    if (this.dlg || this.menu || this.blocked) return;
     const w = this.winAt(x, y);
     if (w?.app.onWheel) { w.app.onWheel(dir); this.dirty = true; }
   }
   key(e) {
+    if (this.blocked) { this.layer.key?.(e); this.dirty = true; return true; }
     if (this.ended) { this.restart(); return true; }
     const k = e.key;
     if (this.dlg) {
@@ -320,6 +334,7 @@ export class WM {
     return false;
   }
   tick() {
+    if (this.layer?.tick?.()) this.dirty = true;
     for (const w of this.wins) if (w.app.tick?.()) this.dirty = true;
     const on = Math.floor(performance.now() / 530) % 2 === 0;
     if (on !== this.blinkOn) { this.blinkOn = on; if (this.active?.app.caret || this.dlg?.field) this.dirty = true; }
@@ -331,21 +346,21 @@ export class WM {
     navigator.clipboard?.writeText(text).catch(() => {});
   }
   shortcut(e) {
-    if (this.ended || this.dlg || this.menu) return false;
+    if (this.blocked || this.ended || this.dlg || this.menu) return false;
     const a = this.active;
     if (a?.rect && a.app.onShortcut?.(e)) { this.dirty = true; return true; }
     return false;
   }
   // Returns the text that a Copy (or Cut) takes from the active window, or null.
   copy(cut) {
-    if (this.ended || this.dlg || this.menu) return null;
+    if (this.blocked || this.ended || this.dlg || this.menu) return null;
     const a = this.active?.app, t = cut ? a?.onCut?.() : a?.onCopy?.();
     if (t == null || t === '') return null;
     this.clip = t; this.dirty = true;
     return t;
   }
   paste(text) {
-    if (this.ended || this.menu || !text) return;
+    if (this.blocked || this.ended || this.menu || !text) return;
     this.clip = text; this.dirty = true;
     const f = this.dlg?.field;
     if (f) {
@@ -363,6 +378,12 @@ export class WM {
   // ---- drawing ---------------------------------------------------------
   draw() {
     const g = this.g;
+    if (this.layer?.full) {
+      this.layer.draw(g);
+      if (this.mouse.in && this.layer.cursor) g.cursor(this.mouse.x, this.mouse.y);
+      this.dirty = false;
+      return;
+    }
     if (this.ended) {
       g.fill(0, 0, W, H, 'k');
       const l1 = 'Your Back to 1985 session has ended.', l2 = 'Press any key or click to start again.';
@@ -373,6 +394,7 @@ export class WM {
       this.drawStrip();
       if (this.menu) this.drawMenu();
       if (this.dlg) this.drawDialog();
+      this.layer?.draw(g);
     }
     if (this.mouse.in) g.cursor(this.mouse.x, this.mouse.y);
     this.dirty = false;

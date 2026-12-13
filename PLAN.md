@@ -70,11 +70,11 @@ exactness and dithers at every zoom. Canvas wins.
 | **2** ✅ | **Executive** (MS-DOS Executive–style shell) + virtual file system | Browse drives/folders, open a file in the right app, rename, delete |
 | **3** ✅ | Accessories: Clock, Calculator, Notepad, Calendar, Cardfile | Each one truly usable and saving to the virtual FS |
 | **4** ✅ | Paint (line/rectangle/ellipse/fill/text tools, 8 × 8 patterns) and Write (bold/italic text, ruler, print = download PNG) | Draw the demo's pie chart from scratch inside the system |
-| **5** | The ode: EGA boot, the **Tour** (an automatic demo that recreates the video's pacing with our own lines), a board game (Reversi) and the credits screen | The Tour plays on its own from start to end |
+| **5** ✅ | The ode: EGA boot, the **Tour** (an automatic demo that recreates the video's pacing with our own lines), a board game (Reversi) and the credits screen | The Tour plays on its own from start to end |
 | **6** | Release: GitHub Pages, README, GIFs | Public link works |
 
 ## 5. Open decisions
 
-1. **Phase 1 in canvas** (recommended) or DOM.
-2. **Tour soundtrack?** The demo has music; we could write an original one in WebAudio
-   (optional).
+1. ~~**Phase 1 in canvas** (recommended) or DOM.~~ Decided: canvas.
+2. ~~**Tour soundtrack?**~~ Decided: an original eight-bar tune in Web Audio
+   (`src/music.js`); M turns it on or off during the Tour.

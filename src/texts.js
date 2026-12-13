@@ -38,7 +38,12 @@ PAINT AND WRITE
 - Write sets text in bold, italic or underline (Cmd or Ctrl with B, I, U), and paragraphs left, centred or right, normal or large. Try A:\SAMPLES\INVITE.WRI.
 - Print in both saves a PNG picture of the work on your computer.
 
-This is version 0.4. Reversi and the Tour arrive in later versions.
+THE TOUR AND A GAME
+- TOUR.EXE plays the whole system on its own, with music. Any key or click leaves it; M turns the music off.
+- REVERSI.EXE: you are black. Outflank the computer's discs to turn them over. The Skill menu sets how hard it thinks.
+- The Special menu of the Executive shows the credits.
+
+This is version 0.5.
 
 Inspired by the Windows 1.0 Features Demo (1985). Not affiliated with Microsoft. The type, icons and words here were made for this project.`;
 

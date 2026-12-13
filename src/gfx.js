@@ -3,7 +3,13 @@
 import { ADV, LINE, CHARS, rows } from './font.js';
 
 export const W = 640, H = 350;
-const COL = { k: '#000', w: '#fff' };
+// Black and white run the desktop; the EGA colours appear only in the boot
+// screen, the Tour and the credits.
+export const COL = {
+  k: '#000', w: '#fff',
+  blue: '#0000AA', green: '#00AA00', cyan: '#00AAAA', red: '#AA0000', magenta: '#AA00AA', brown: '#AA5500', gray: '#AAAAAA',
+  dgray: '#555555', lblue: '#5555FF', lgreen: '#55FF55', lcyan: '#55FFFF', lred: '#FF5555', lmagenta: '#FF55FF', yellow: '#FFFF55',
+};
 export const tw = s => [...s].length * ADV;
 
 function atlas(color) {
@@ -39,7 +45,7 @@ export class Gfx {
     g.fillRect(0, 0, 1, 1); g.fillRect(1, 1, 1, 1);
     return this.g.createPattern(c, 'repeat');
   }
-  fill(x, y, w, h, col = 'k') { this.g.fillStyle = COL[col]; this.g.fillRect(x, y, w, h); }
+  fill(x, y, w, h, col = 'k') { this.g.fillStyle = COL[col] ?? col; this.g.fillRect(x, y, w, h); }
   hline(x, y, w, col = 'k') { this.fill(x, y, w, 1, col); }
   vline(x, y, h, col = 'k') { this.fill(x, y, 1, h, col); }
   rect(x, y, w, h, col = 'k') {
@@ -57,7 +63,7 @@ export class Gfx {
   }
   // bold = the 1985 trick: strike each glyph twice, one pixel apart.
   text(s, x, y, col = 'k', scale = 1, bold = false) {
-    const a = this.font[col], q = this.idx.get('?');
+    const a = this.font[col] ??= atlas(COL[col] ?? col), q = this.idx.get('?');
     for (const ch of s) {
       const i = this.idx.get(ch) ?? q;
       this.g.drawImage(a, i * ADV, 0, ADV, LINE, x, y, ADV * scale, LINE * scale);
@@ -86,7 +92,7 @@ export class Gfx {
     [x0, y0, x1, y1] = [x0, y0, x1, y1].map(Math.round);
     const dx = Math.abs(x1 - x0), sx = x0 < x1 ? 1 : -1, dy = -Math.abs(y1 - y0), sy = y0 < y1 ? 1 : -1, o = b >> 1;
     let e = dx + dy;
-    this.g.fillStyle = COL[col];
+    this.g.fillStyle = COL[col] ?? col;
     for (;;) {
       this.g.fillRect(x0 - o, y0 - o, b, b);
       if (x0 === x1 && y0 === y1) break;

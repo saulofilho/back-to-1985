@@ -7,6 +7,8 @@ import { Calendar } from './calendar.js';
 import { Cardfile } from './cardfile.js';
 import { Paint } from './paint.js';
 import { Write } from './write.js';
+import { Reversi } from './reversi.js';
+import { startTour } from '../tour.js';
 
 const PROGRAMS = {
   'CALC.EXE': () => new Calculator(),
@@ -15,6 +17,7 @@ const PROGRAMS = {
   'CLOCK.EXE': () => new Clock(),
   'NOTEPAD.EXE': () => new Notepad(),
   'PAINT.EXE': () => new Paint(),
+  'REVERSI.EXE': () => new Reversi(),
   'WRITE.EXE': () => new Write(),
 };
 const OPENERS = {
@@ -29,6 +32,7 @@ const OPENERS = {
 export function launch(path) {
   const name = baseName(path), kind = ext(name);
   if (kind === 'EXE') {
+    if (name === 'TOUR.EXE') return { run: startTour };
     const make = PROGRAMS[name];
     return make ? { app: make() } : { error: [`Cannot run ${name} yet.`, 'It arrives in a later version.'] };
   }

@@ -52,6 +52,7 @@ export class Executive {
       {
         label: 'Special', items: () => [
           { label: 'End Session...', action: () => this.endSession() },
+          { label: 'Credits', action: () => this.wm.credits?.() },
           '-',
           { label: 'Create Directory...', disabled: this.drive === 'A', action: () => this.mkdirDialog() },
           { label: 'Change Directory...', action: () => this.cdDialog() },
@@ -107,7 +108,9 @@ export class Executive {
   }
   start(p) {
     const r = launch(p);
-    if (r.app) this.wm.open(r.app); else this.wm.alert(r.error);
+    if (r.app) this.wm.open(r.app);
+    else if (r.run) r.run(this.wm);
+    else this.wm.alert(r.error);
   }
 
   // ---- dialogs ---------------------------------------------------------
@@ -156,7 +159,7 @@ export class Executive {
     });
   }
   about() {
-    this.wm.alert(['Back to 1985', 'An ode to the 1985 windowing desktop.', 'Version 0.4', '', 'Built from scratch. Not affiliated with Microsoft.']);
+    this.wm.alert(['Back to 1985', 'An ode to the 1985 windowing desktop.', 'Version 0.5', '', 'Built from scratch. Not affiliated with Microsoft.']);
   }
   endSession() {
     this.wm.dialog({ lines: ['This will end your Back to 1985 session.'], onClose: b => b === 0 && this.wm.end() });
@@ -164,6 +167,12 @@ export class Executive {
   onClose() { this.endSession(); return false; }
 
   // ---- layout ------------------------------------------------------------
+  itemPoint(name) {
+    this.refresh(true); // the listing may not have been drawn since the last change
+    const gr = this.grid(this.r), i = this.items.findIndex(e => e.name === name);
+    if (i < 0) return null;
+    return [6 + (i % gr.cols) * CELL + (tw(name) >> 1), HEAD + PAD + (Math.floor(i / gr.cols) - this.top) * LINE + 6];
+  }
   grid(r) {
     const cols = this.view === 'long' ? 1 : Math.max(1, Math.floor((r.w - SB - 6) / CELL));
     const rows = Math.max(1, Math.floor((r.h - HEAD - PAD * 2) / LINE));

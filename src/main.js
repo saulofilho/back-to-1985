@@ -4,20 +4,23 @@ import { WM } from './wm.js';
 import { Executive } from './apps/executive.js';
 import { Clock } from './apps/clock.js';
 import { Notepad } from './apps/notepad.js';
+import { Boot, Credits } from './screens.js';
 
 const cv = document.getElementById('screen');
 const g = new Gfx(cv);
 let wm;
 
-function boot() {
-  wm = new WM(g, boot);
+function boot(first = false) {
+  wm = new WM(g, () => boot());
   const exec = wm.open(new Executive());
   wm.open(new Notepad('A:\\README.TXT'));
   wm.open(new Clock());
   wm.focus(exec);
+  wm.credits = () => wm.setLayer(new Credits(() => wm.setLayer(null)));
+  if (first && !new URLSearchParams(location.search).has('noboot')) wm.setLayer(new Boot(() => wm.setLayer(null)));
   window.wm = wm; // handy from the console
 }
-boot();
+boot(true);
 
 // Integer scaling only: 1×, 2×, 3×… whatever fits.
 function fit() {

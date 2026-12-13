@@ -18,7 +18,17 @@ python3 -m http.server 8997
 
 Then open <http://localhost:8997/>.
 
-## What works (version 0.4 — Phases 1 to 4)
+## What works (version 0.5 — Phases 1 to 5)
+
+- **Boot screen** in EGA colours: a memory test, then the BACK TO 1985 wordmark. Any key
+  or click skips it; add `?noboot` to the address to start straight on the desktop.
+- **The Tour** (`TOUR.EXE`): an automatic demonstration that plays the real system on its
+  own: its pointer opens programs, types, draws the pie chart, sets a memo in Write and
+  plays Reversi, with captions on the icon strip and an original Web Audio tune. About two
+  minutes; any key or click leaves it, M turns the music on or off.
+- **Reversi:** you play black against the computer, at four skill levels (search depth
+  1, 2, 4 and 6), with a hint; mouse or arrows and Enter.
+- **Credits** from the Executive's Special menu, and at the end of the Tour.
 
 - **Tiling:** one window fills the wall; more windows split into two columns automatically.
 - **Title bars** with the Control menu (Restore, Icon, Zoom, Close) and a zoom box.
@@ -75,6 +85,8 @@ Then open <http://localhost:8997/>.
 | Cmd/Ctrl + B, I, U (Write) | Bold, italic, underline |
 | Shift while drawing (Paint) | Lines at 45°, squares and circles |
 | Arrows (Paint) | Nudge a selection, or scroll the picture |
+| Arrows + Enter (Reversi) | Pick a square and play |
+| M (Tour) | Music on or off; any other key leaves the Tour |
 
 ## Layout
 
@@ -89,11 +101,14 @@ src/doc.js          the shared File menu: New, Open, Save, Save As
 src/richedit.js     styled text for Write: character styles, paragraph formats
 src/bitmap.js       1-bit pictures for Paint: patterns, lines, shapes, fill, text
 src/samples.js      the sample picture on drive A:
+src/screens.js      the EGA boot screen, wordmark and credits
+src/tour.js         the Tour: a scripted pointer that drives the real system
+src/music.js        the Tour's original tune, in Web Audio
 src/fs.js           virtual file system: drive A: (built in) and C: (localStorage)
 src/texts.js        the text files on the disks
-src/apps/           Executive, Notepad, Calculator, Calendar, Cardfile, Clock, Paint, Write
+src/apps/           Executive, Notepad, Calculator, Calendar, Cardfile, Clock, Paint, Write, Reversi
 moodboard/          visual direction and reference frames
 PLAN.md             phases and rules
 ```
 
-The plan for the next phases (the Tour, Reversi, the release) is in [PLAN.md](PLAN.md).
+The plan for the next phases (the release on GitHub Pages) is in [PLAN.md](PLAN.md).

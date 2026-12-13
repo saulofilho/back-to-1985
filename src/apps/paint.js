@@ -239,6 +239,11 @@ export class Paint extends Doc {
     g.rect(x, y, w, h);
   }
   get caret() { return !!this.typing; }
+  // Where things are, relative to the client area (the Tour aims its pointer with these).
+  toolPoint(t) { const i = TOOLS.indexOf(t); return [2 + (i % 2) * CW + 11, 2 + Math.floor(i / 2) * CH + 8]; }
+  widthPoint(i) { return [TOOLW + 2 + i * 16 + 7, this.r.h - BAR + 12]; }
+  patPoint(i) { return [TOOLW + 2 + WIDTHS.length * 16 + 6 + i * 18 + 8, this.r.h - BAR + 12]; }
+  picPoint(px, py) { const v = this.view(this.r); return [v.x + px - this.ox, v.y + py - this.oy]; }
 
   // ---- input -----------------------------------------------------------------
   onMouse(type, x, y, { dbl } = {}) {

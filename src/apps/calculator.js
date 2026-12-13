@@ -81,6 +81,10 @@ export class Calculator {
 
   // ---- drawing and input ---------------------------------------------------
   origin(r) { return { x: r.x + Math.max(4, (r.w - WIDTH) >> 1), y: r.y + Math.max(4, (r.h - HEIGHT) >> 1) }; }
+  keyPoint(k) {
+    const o = this.origin({ ...this.r, x: 0, y: 0 }), j = KEYS.findIndex(row => row.includes(k)), i = KEYS[j].indexOf(k);
+    return [o.x + i * (KW + GAP) + (KW >> 1), o.y + DISP + 10 + j * (KH + GAP) + (KH >> 1)];
+  }
   keyAt(x, y) {
     for (let j = 0; j < KEYS.length; j++) for (let i = 0; i < KEYS[j].length; i++) {
       const kx = i * (KW + GAP), ky = DISP + 10 + j * (KH + GAP);
