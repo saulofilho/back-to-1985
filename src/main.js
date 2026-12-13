@@ -22,9 +22,10 @@ function boot(first = false) {
 }
 boot(true);
 
-// Integer scaling only: 1×, 2×, 3×… whatever fits.
+// Integer scaling only: 1×, 2×, 3×… whatever fits. Screens smaller than
+// 640 × 350 (phones) are the one exception: there the screen shrinks to fit.
 function fit() {
-  const s = Math.max(1, Math.floor(Math.min(innerWidth / W, innerHeight / H)));
+  const k = Math.min(innerWidth / W, innerHeight / H), s = k >= 1 ? Math.floor(k) : k;
   cv.style.width = `${W * s}px`; cv.style.height = `${H * s}px`;
 }
 addEventListener('resize', fit); fit();

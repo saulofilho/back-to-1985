@@ -43,7 +43,7 @@ THE TOUR AND A GAME
 - REVERSI.EXE: you are black. Outflank the computer's discs to turn them over. The Skill menu sets how hard it thinks.
 - The Special menu of the Executive shows the credits.
 
-This is version 0.5.
+This is version 1.0.
 
 Inspired by the Windows 1.0 Features Demo (1985). Not affiliated with Microsoft. The type, icons and words here were made for this project.`;
 

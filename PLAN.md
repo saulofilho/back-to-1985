@@ -36,7 +36,8 @@ From the demo, frame by frame:
 ## 2. System rules (never break)
 
 1. **640 × 350 logical resolution**, scaled by integers only (2×, 3×…) with `image-rendering:
-   pixelated`. No sub-pixel, no anti-aliasing.
+   pixelated`. No sub-pixel, no anti-aliasing. (One exception: screens smaller than
+   640 × 350, such as phones, shrink it to fit.)
 2. **Two palettes, and only two:** the desktop is black and white (+ 50 % dither for grey);
    the boot/Tour screens use the 16 EGA colours.
 3. **Tile, never stack.** Only dialogs, open menus and captions sit on top.
@@ -71,7 +72,7 @@ exactness and dithers at every zoom. Canvas wins.
 | **3** ✅ | Accessories: Clock, Calculator, Notepad, Calendar, Cardfile | Each one truly usable and saving to the virtual FS |
 | **4** ✅ | Paint (line/rectangle/ellipse/fill/text tools, 8 × 8 patterns) and Write (bold/italic text, ruler, print = download PNG) | Draw the demo's pie chart from scratch inside the system |
 | **5** ✅ | The ode: EGA boot, the **Tour** (an automatic demo that recreates the video's pacing with our own lines), a board game (Reversi) and the credits screen | The Tour plays on its own from start to end |
-| **6** | Release: GitHub Pages, README, GIFs | Public link works |
+| **6** ✅ | Release: GitHub Pages, README, GIFs | Public link works |
 
 ## 5. Open decisions
 

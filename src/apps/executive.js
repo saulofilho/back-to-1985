@@ -159,7 +159,7 @@ export class Executive {
     });
   }
   about() {
-    this.wm.alert(['Back to 1985', 'An ode to the 1985 windowing desktop.', 'Version 0.5', '', 'Built from scratch. Not affiliated with Microsoft.']);
+    this.wm.alert(['Back to 1985', 'An ode to the 1985 windowing desktop.', 'Version 1.0', '', 'Built from scratch. Not affiliated with Microsoft.']);
   }
   endSession() {
     this.wm.dialog({ lines: ['This will end your Back to 1985 session.'], onClose: b => b === 0 && this.wm.end() });

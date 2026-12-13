@@ -4,14 +4,26 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Back to 1985</title>
+<meta name="description" content="An ode to the windowing desktop of 1985, built from scratch for the browser: tiled windows, Notepad, Paint, Write, Reversi and a Tour that plays on its own.">
+<meta name="theme-color" content="#000000">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<meta property="og:title" content="Back to 1985">
+<meta property="og:description" content="An ode to the windowing desktop of 1985, built from scratch for the browser.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://saulofilho.github.io/back-to-1985/">
+<meta property="og:image" content="https://saulofilho.github.io/back-to-1985/media/card.png">
+<meta name="twitter:card" content="summary_large_image">
 <style>
   html, body { margin: 0; height: 100%; background: #000; }
   body { display: grid; place-items: center; overflow: hidden; }
   canvas { display: block; image-rendering: pixelated; cursor: none; touch-action: none; outline: none; }
+  /* until the script sizes it: never wider than the screen, so phones keep their own width */
+  canvas { width: min(100vw, 640px); height: auto; }
 </style>
 </head>
 <body>
 <canvas id="screen" width="640" height="350" tabindex="0" aria-label="Back to 1985 desktop"></canvas>
 <script type="module" src="src/main.js"></script>
+<noscript><p style="color:#aaa;font:16px monospace;text-align:center">Back to 1985 needs JavaScript to boot.</p></noscript>
 </body>
 </html>

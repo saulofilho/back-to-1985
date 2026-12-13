@@ -16,7 +16,7 @@ const G = {
   5: ['111111', '110000', '111110', '000011', '000011', '110011', '011110'],
   ' ': ['000', '000', '000', '000', '000', '000', '000'],
 };
-export const VERSION = '0.5';
+export const VERSION = '1.0';
 const WORD = 'BACK TO 1985';
 export const wordWidth = px => ([...WORD].reduce((a, c) => a + G[c][0].length + 1, 0) - 1 + 1) * px;
 

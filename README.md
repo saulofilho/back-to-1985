@@ -1,24 +1,32 @@
 # Back to 1985
 
-An ode to the 1985 windowing desktop, built from scratch for the browser. Windows never
-overlap: each new one takes its share of the wall, like a tile. Only menus and dialogs float
-on top. The screen is 640 × 350 in pure black and white, scaled up by whole pixels only.
+An ode to the windowing desktop of 1985, built from scratch for the browser.
 
-It is not an emulator and copies nothing: the font, icons, pointer and words were all made
-for this project. Inspired by the *Windows 1.0 Features Demo* (1985). Not affiliated with
-Microsoft.
+**Open it: <https://saulofilho.github.io/back-to-1985/>**
 
-## Run it
+![The boot screen: a memory test, then the BACK TO 1985 wordmark in EGA colours](media/boot.gif)
 
-Any static server works. From this folder:
+Windows never overlap here: each new one takes its share of the wall, like a tile. Only
+menus and dialogs float on top. The screen is 640 × 350 in pure black and white, scaled up
+by whole pixels, and colour appears only in the boot screen, the Tour and the credits.
 
-```bash
-python3 -m http.server 8997
-```
+It is not an emulator and copies nothing: the font, icons, pointer, patterns, tune and words
+were all made for this project. Inspired by the *Windows 1.0 Features Demo* (1985). Windows
+is a trademark of Microsoft; this project is not affiliated with Microsoft.
 
-Then open <http://localhost:8997/>.
+![Programs open side by side: the Executive, the Clock, Notepad and the Calculator](media/tiling.gif)
 
-## What works (version 0.5 — Phases 1 to 5)
+![The pie chart drawn in Paint, tool by tool: an oval, four lines, four patterns, then text](media/paint.gif)
+
+| | | |
+|---|---|---|
+| ![A memo in Write: a large centred title, italic and underlined words](media/write.png) | ![The Calendar's month view beside a Cardfile card](media/calendar.png) | ![A game of Reversi against the computer](media/reversi.png) |
+
+Both GIFs are cut from the Tour, which plays the whole system on its own: double-click
+`TOUR.EXE`. It works best with a mouse and a keyboard; on a phone it runs, shrunk to fit,
+but typing needs a keyboard.
+
+## What is inside (version 1.0)
 
 - **Boot screen** in EGA colours: a memory test, then the BACK TO 1985 wordmark. Any key
   or click skips it; add `?noboot` to the address to start straight on the desktop.
@@ -29,7 +37,6 @@ Then open <http://localhost:8997/>.
 - **Reversi:** you play black against the computer, at four skill levels (search depth
   1, 2, 4 and 6), with a hint; mouse or arrows and Enter.
 - **Credits** from the Executive's Special menu, and at the end of the Tour.
-
 - **Tiling:** one window fills the wall; more windows split into two columns automatically.
 - **Title bars** with the Control menu (Restore, Icon, Zoom, Close) and a zoom box.
 - **Drop-down menus**: click to open and click to choose, or press, slide and release.
@@ -88,10 +95,23 @@ Then open <http://localhost:8997/>.
 | Arrows + Enter (Reversi) | Pick a square and play |
 | M (Tour) | Music on or off; any other key leaves the Tour |
 
+## Run it yourself
+
+There is no build step: the page is plain ES modules. Any static server works. From this
+folder:
+
+```bash
+python3 -m http.server 8997
+```
+
+Then open <http://localhost:8997/>. GitHub Pages serves the same files from `main`.
+
 ## Layout
 
 ```
 index.html          the page: one canvas
+favicon.svg         the tab icon
+media/              the GIFs and pictures in this README, recorded from the canvas
 src/font.js         the hand-drawn bitmap font
 src/gfx.js          1-bit drawing: rects, dither, lines, text, pointer
 src/wm.js           window manager: tiling, menus, icons, dialogs, input
@@ -111,4 +131,4 @@ moodboard/          visual direction and reference frames
 PLAN.md             phases and rules
 ```
 
-The plan for the next phases (the release on GitHub Pages) is in [PLAN.md](PLAN.md).
+The phases, rules and decisions behind it are in [PLAN.md](PLAN.md).
