@@ -246,6 +246,7 @@ export class WM {
     if (inside(c.zoom, x, y)) return this.zoom(w);
     if (inside(c.client, x, y)) {
       this.drag = w;
+      w.app.r = c.client; // the app's client rect, even before its first draw
       w.app.onMouse?.('down', x - c.client.x, y - c.client.y, { dbl, shift });
     }
   }

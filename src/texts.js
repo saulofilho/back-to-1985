@@ -33,7 +33,12 @@ THE ACCESSORIES
 - Cardfile keeps a stack of index cards. F7 adds a card, F6 changes its index line, Page Up and Page Down flip through. Try A:\SAMPLES\CONTACTS.CRD.
 - Files on A: cannot be changed: Save offers to save a copy on C:.
 
-This is version 0.3. Paint, Write, Reversi and the Tour arrive in later versions.
+PAINT AND WRITE
+- Paint draws in black and white. Pick a tool on the left, a line width and a pattern at the bottom. Shift keeps lines straight and shapes round. Try A:\SAMPLES\CHART.PNT.
+- Write sets text in bold, italic or underline (Cmd or Ctrl with B, I, U), and paragraphs left, centred or right, normal or large. Try A:\SAMPLES\INVITE.WRI.
+- Print in both saves a PNG picture of the work on your computer.
+
+This is version 0.4. Reversi and the Tour arrive in later versions.
 
 Inspired by the Windows 1.0 Features Demo (1985). Not affiliated with Microsoft. The type, icons and words here were made for this project.`;
 
@@ -103,3 +108,28 @@ export const PLANNER = JSON.stringify({
   '1985-11-21': { 11: 'Training in the small meeting room' },
   '1985-11-22': { 9: 'Ship order to Okafor Audio', 17: 'Office party' },
 });
+
+// A Write document. Each paragraph: [align, large, [[text, style], ...]];
+// style bits: 1 bold, 2 italic, 4 underline.
+const wri = paras => {
+  let text = '', styles = [];
+  paras.forEach(([, , runs], i) => {
+    if (i) { text += '\n'; styles.push(0); }
+    for (const [t, s] of runs) { text += t; styles.push(...new Array(t.length).fill(s)); }
+  });
+  const runs = [];
+  for (let i = 0; i < styles.length;) { let j = i; while (j < styles.length && styles[j] === styles[i]) j++; runs.push(`${j - i}:${styles[i]}`); i = j; }
+  return JSON.stringify({ write: 1, text, styles: runs.join(','), paras: paras.map(([a, l]) => [a, l]) });
+};
+
+export const INVITE = wri([
+  ['center', 1, [['You are invited', 1]]],
+  ['center', 0, [['to the ', 0], ['end of the year', 2], [' office party', 0]]],
+  ['left', 0, []],
+  ['left', 0, [['When: ', 1], ['Friday, November 22, 1985, at 5:00 PM', 0]]],
+  ['left', 0, [['Where: ', 1], ['the big meeting room, second floor', 0]]],
+  ['left', 0, []],
+  ['left', 0, [['Bring something to share. The new computers will be on show, and everyone gets a turn with the mouse. ', 0], ['Please', 4], [' reply to Grace Kim by Wednesday.', 0]]],
+  ['left', 0, []],
+  ['right', 0, [['The Office Committee', 2]]],
+]);

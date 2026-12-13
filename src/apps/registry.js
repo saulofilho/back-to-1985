@@ -5,6 +5,8 @@ import { Notepad } from './notepad.js';
 import { Calculator } from './calculator.js';
 import { Calendar } from './calendar.js';
 import { Cardfile } from './cardfile.js';
+import { Paint } from './paint.js';
+import { Write } from './write.js';
 
 const PROGRAMS = {
   'CALC.EXE': () => new Calculator(),
@@ -12,11 +14,15 @@ const PROGRAMS = {
   'CARDFILE.EXE': () => new Cardfile(),
   'CLOCK.EXE': () => new Clock(),
   'NOTEPAD.EXE': () => new Notepad(),
+  'PAINT.EXE': () => new Paint(),
+  'WRITE.EXE': () => new Write(),
 };
 const OPENERS = {
   TXT: p => new Notepad(p), BAT: p => new Notepad(p), INI: p => new Notepad(p),
   CAL: p => new Calendar(p),
   CRD: p => new Cardfile(p),
+  PNT: p => new Paint(p),
+  WRI: p => new Write(p),
 };
 
 // Returns { app } on success, or { error: [lines] } to show in a dialog.

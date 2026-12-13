@@ -1,7 +1,8 @@
 // The virtual file system. Drive A: is a read-only system disk built into the
 // program; drive C: is a "hard disk" kept in localStorage. Paths look like DOS
 // paths ("C:\DOCS\NOTES.TXT") and names follow the 8.3 rule.
-import { README, LETTER, MEMO, SALES, WELCOME, AUTOEXEC, CONTACTS, PLANNER } from './texts.js';
+import { README, LETTER, MEMO, SALES, WELCOME, AUTOEXEC, CONTACTS, PLANNER, INVITE } from './texts.js';
+import { chart } from './samples.js';
 
 const KEY = 'bt1985.drive-c.v1';
 const RELEASE = new Date(1985, 10, 20, 12, 0).getTime();
@@ -20,7 +21,7 @@ const SYSTEM_DISK = dir({
   'WRITE.EXE': program(53248),
   SAMPLES: dir({
     'CONTACTS.CRD': file(CONTACTS), 'LETTER.TXT': file(LETTER), 'MEMO.TXT': file(MEMO),
-    'NOV1985.CAL': file(PLANNER), 'SALES.TXT': file(SALES),
+    'CHART.PNT': file(chart()), 'INVITE.WRI': file(INVITE), 'NOV1985.CAL': file(PLANNER), 'SALES.TXT': file(SALES),
   }),
 });
 

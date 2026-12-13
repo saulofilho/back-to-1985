@@ -65,6 +65,23 @@ export class Gfx {
       x += ADV * scale;
     }
   }
+  // Styled text for Write: bold strikes twice; italic slides the top rows right;
+  // underline sits on the last row of the cell.
+  styled(s, x, y, { col = 'k', scale = 1, bold = false, italic = false, under = false } = {}) {
+    if (!italic) this.text(s, x, y, col, scale, bold);
+    else {
+      const a = this.font[col], q = this.idx.get('?');
+      let cx = x;
+      for (const ch of s) {
+        const i = this.idx.get(ch) ?? q;
+        for (const [y0, y1, dx] of [[0, 4, 2], [4, 8, 1], [8, LINE, 0]])
+          for (const b of bold ? [0, scale] : [0])
+            this.g.drawImage(a, i * ADV, y0, ADV, y1 - y0, cx + (dx + 0) * scale + b, y + y0 * scale, ADV * scale, (y1 - y0) * scale);
+        cx += ADV * scale;
+      }
+    }
+    if (under) this.fill(x, y + (LINE - 1) * scale, tw(s) * scale, scale, col);
+  }
   line(x0, y0, x1, y1, col = 'k', b = 1) {
     [x0, y0, x1, y1] = [x0, y0, x1, y1].map(Math.round);
     const dx = Math.abs(x1 - x0), sx = x0 < x1 ? 1 : -1, dy = -Math.abs(y1 - y0), sy = y0 < y1 ? 1 : -1, o = b >> 1;

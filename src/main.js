@@ -31,10 +31,11 @@ const pos = e => {
   return [Math.floor((e.clientX - r.left) * W / r.width), Math.floor((e.clientY - r.top) * H / r.height)];
 };
 cv.addEventListener('pointerdown', e => {
+  wm.shift = e.shiftKey;
   cv.focus(); cv.setPointerCapture(e.pointerId);
   const [x, y] = pos(e); wm.move(x, y); wm.down(x, y, e.shiftKey); e.preventDefault();
 });
-cv.addEventListener('pointermove', e => wm.move(...pos(e)));
+cv.addEventListener('pointermove', e => { wm.shift = e.shiftKey; wm.move(...pos(e)); });
 cv.addEventListener('pointerup', e => wm.up(...pos(e)));
 cv.addEventListener('pointerleave', () => { wm.mouse.in = false; wm.dirty = true; });
 cv.addEventListener('wheel', e => { e.preventDefault(); const [x, y] = pos(e); wm.wheel(x, y, Math.sign(e.deltaY)); }, { passive: false });

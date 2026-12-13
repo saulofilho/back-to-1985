@@ -18,7 +18,7 @@ python3 -m http.server 8997
 
 Then open <http://localhost:8997/>.
 
-## What works (version 0.3 — Phases 1 to 3)
+## What works (version 0.4 — Phases 1 to 4)
 
 - **Tiling:** one window fills the wall; more windows split into two columns automatically.
 - **Title bars** with the Control menu (Restore, Icon, Zoom, Close) and a zoom box.
@@ -40,6 +40,15 @@ Then open <http://localhost:8997/>.
   .CAL files. Try `A:\SAMPLES\NOV1985.CAL`.
 - **Cardfile:** a stack of index cards sorted by their index line; add, duplicate, delete,
   go to and find; saved as .CRD files. Try `A:\SAMPLES\CONTACTS.CRD`.
+- **Paint:** a 1-bit drawing program with 14 tools (select, scroll, text, spray, pencil,
+  brush, eraser, fill, line, polygon, rectangles and ovals, outlined or filled), five line
+  widths and 16 patterns. Select, move, cut, copy and paste parts of a picture; invert and
+  flip them; type in bold, italic, underlined or large text; undo up to 20 steps. Shift
+  keeps lines at 45° and shapes square. Saved as .PNT files; Print saves a PNG. Try
+  `A:\SAMPLES\CHART.PNT`, the pie chart drawn in Paint for this phase.
+- **Write:** a word processor with bold, italic and underlined text, left, centred or
+  right paragraphs in normal or large size, a ruler, Find, and Print to a PNG page. Text
+  copied inside Write keeps its styles. Saved as .WRI files. Try `A:\SAMPLES\INVITE.WRI`.
 - **Clock:** analog or digital, with a live face on its icon.
 - **Saving:** File → New, Open, Save, Save As. Files on A: are saved as a copy on C:, and a
   program asks to save changes before it closes.
@@ -63,6 +72,9 @@ Then open <http://localhost:8997/>.
 | Page Up/Down (Calendar) | Previous / next day (or month) |
 | F7 / F6 / Page Up/Down (Cardfile) | Add a card / edit the index line / flip |
 | Enter, Esc, @ (Calculator) | Equals, clear, square root |
+| Cmd/Ctrl + B, I, U (Write) | Bold, italic, underline |
+| Shift while drawing (Paint) | Lines at 45°, squares and circles |
+| Arrows (Paint) | Nudge a selection, or scroll the picture |
 
 ## Layout
 
@@ -74,11 +86,14 @@ src/wm.js           window manager: tiling, menus, icons, dialogs, input
 src/ui.js           shared widgets (scroll bar)
 src/textedit.js     text editing: wrap, caret, selection, undo
 src/doc.js          the shared File menu: New, Open, Save, Save As
+src/richedit.js     styled text for Write: character styles, paragraph formats
+src/bitmap.js       1-bit pictures for Paint: patterns, lines, shapes, fill, text
+src/samples.js      the sample picture on drive A:
 src/fs.js           virtual file system: drive A: (built in) and C: (localStorage)
 src/texts.js        the text files on the disks
-src/apps/           Executive, Notepad, Calculator, Calendar, Cardfile, Clock, registry
+src/apps/           Executive, Notepad, Calculator, Calendar, Cardfile, Clock, Paint, Write
 moodboard/          visual direction and reference frames
 PLAN.md             phases and rules
 ```
 
-The plan for the next phases (Paint and Write, the Tour) is in [PLAN.md](PLAN.md).
+The plan for the next phases (the Tour, Reversi, the release) is in [PLAN.md](PLAN.md).
