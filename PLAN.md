@@ -68,7 +68,7 @@ exactness and dithers at every zoom. Canvas wins.
 | **0** | Plan + mood board (this file and `moodboard/`) | You approve the visual direction and the name |
 | **1** ✅ | Core: canvas, integer scaling, bitmap font, cursor, tiler, icon strip, title bar, drop-down menus, dialog | Open/close/minimize 3 empty windows and they tile themselves |
 | **2** ✅ | **Executive** (MS-DOS Executive–style shell) + virtual file system | Browse drives/folders, open a file in the right app, rename, delete |
-| **3** | Accessories: Clock, Calculator, Notepad, Calendar, Cardfile | Each one truly usable and saving to the virtual FS |
+| **3** ✅ | Accessories: Clock, Calculator, Notepad, Calendar, Cardfile | Each one truly usable and saving to the virtual FS |
 | **4** | Paint (line/rectangle/ellipse/fill/text tools, 8 × 8 patterns) and Write (bold/italic text, ruler, print = download PNG) | Draw the demo's pie chart from scratch inside the system |
 | **5** | The ode: EGA boot, the **Tour** (an automatic demo that recreates the video's pacing with our own lines), a board game (Reversi) and the credits screen | The Tour plays on its own from start to end |
 | **6** | Release: GitHub Pages, README, GIFs | Public link works |

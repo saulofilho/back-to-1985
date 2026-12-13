@@ -21,6 +21,21 @@ export function vscroll(g, r, pos, max) {
   return { x: r.w - SB, up: 13, down: h - 14, top: 14, len: L, thumb: 14 + ty };
 }
 
+// Mouse on a scroll bar. st keeps st.sb (from vscroll) and the drag state; y is
+// relative to the bar's top. Returns the new top row, or null if not for the bar.
+export function scrollMouse(st, type, x, y, top, max, page) {
+  if (type === 'drag') {
+    if (st.sbDrag == null) return null;
+    const t = (y - st.sbDrag - st.sb.top) / Math.max(1, st.sb.len - 13);
+    return Math.round(Math.max(0, Math.min(1, t)) * max);
+  }
+  if (type === 'up') { const was = st.sbDrag != null; st.sbDrag = null; return was ? top : null; }
+  const part = scrollHit(st.sb, x, y);
+  if (!part) return null;
+  if (part === 'thumb') { st.sbDrag = y - st.sb.thumb; return top; }
+  return Math.max(0, Math.min(max, top + { up: -1, down: 1, pageup: -page, pagedown: page }[part]));
+}
+
 // Which part of a scroll bar a relative point hits.
 export function scrollHit(sb, x, y) {
   if (!sb || x < sb.x) return null;

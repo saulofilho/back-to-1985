@@ -18,7 +18,7 @@ python3 -m http.server 8997
 
 Then open <http://localhost:8997/>.
 
-## What works (version 0.2 — Phases 1 and 2)
+## What works (version 0.3 — Phases 1 to 3)
 
 - **Tiling:** one window fills the wall; more windows split into two columns automatically.
 - **Title bars** with the Control menu (Restore, Icon, Zoom, Close) and a zoom box.
@@ -32,8 +32,19 @@ Then open <http://localhost:8997/>.
 - **Executive:** browse drives and directories, short or long listings sorted by name,
   date, size or kind; run programs, open text files, copy, rename, delete, create and change
   directories, and format drive C:.
-- **Programs:** Clock (analog or digital, with a live face on its icon) and a text reader
-  for .TXT, .BAT and .INI files, with a working scroll bar.
+- **Notepad:** edits .TXT, .BAT and .INI files with word wrap, mouse and Shift selection,
+  undo, Find and Find Next, and a time stamp (F5).
+- **Calculator:** four functions, square root, percent, sign, and memory (MC, MR, M+, M−),
+  by mouse or keyboard.
+- **Calendar:** a day of hourly appointments and a month view that marks busy days; saved as
+  .CAL files. Try `A:\SAMPLES\NOV1985.CAL`.
+- **Cardfile:** a stack of index cards sorted by their index line; add, duplicate, delete,
+  go to and find; saved as .CRD files. Try `A:\SAMPLES\CONTACTS.CRD`.
+- **Clock:** analog or digital, with a live face on its icon.
+- **Saving:** File → New, Open, Save, Save As. Files on A: are saved as a copy on C:, and a
+  program asks to save changes before it closes.
+- **Clipboard:** Cut, Copy and Paste share the computer's own clipboard (Cmd or Ctrl with
+  C, X and V), so text moves in and out of the system.
 - **End Session** from the Executive, and back.
 
 ## Keys
@@ -46,7 +57,12 @@ Then open <http://localhost:8997/>.
 | Arrows + Enter (Executive) | Pick a file and open it |
 | Backspace / Delete (Executive) | Go up a directory / delete the selected file |
 | A letter (Executive) | Jump to the next name that starts with it |
-| Arrows, Page Up/Down (README) | Scroll |
+| Cmd/Ctrl + C, X, V, A, Z, S | Copy, cut, paste, select all, undo, save |
+| Shift + arrows (Notepad) | Select |
+| F3 / F5 (Notepad) | Find next / type the time and date |
+| Page Up/Down (Calendar) | Previous / next day (or month) |
+| F7 / F6 / Page Up/Down (Cardfile) | Add a card / edit the index line / flip |
+| Enter, Esc, @ (Calculator) | Equals, clear, square root |
 
 ## Layout
 
@@ -56,11 +72,13 @@ src/font.js         the hand-drawn bitmap font
 src/gfx.js          1-bit drawing: rects, dither, lines, text, pointer
 src/wm.js           window manager: tiling, menus, icons, dialogs, input
 src/ui.js           shared widgets (scroll bar)
+src/textedit.js     text editing: wrap, caret, selection, undo
+src/doc.js          the shared File menu: New, Open, Save, Save As
 src/fs.js           virtual file system: drive A: (built in) and C: (localStorage)
 src/texts.js        the text files on the disks
-src/apps/           Executive, Clock, text reader, and the program registry
+src/apps/           Executive, Notepad, Calculator, Calendar, Cardfile, Clock, registry
 moodboard/          visual direction and reference frames
 PLAN.md             phases and rules
 ```
 
-The plan for the next phases (accessories, Paint and Write, the Tour) is in [PLAN.md](PLAN.md).
+The plan for the next phases (Paint and Write, the Tour) is in [PLAN.md](PLAN.md).

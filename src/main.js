@@ -3,8 +3,7 @@ import { Gfx, W, H } from './gfx.js';
 import { WM } from './wm.js';
 import { Executive } from './apps/executive.js';
 import { Clock } from './apps/clock.js';
-import { Reader } from './apps/reader.js';
-import { fs } from './fs.js';
+import { Notepad } from './apps/notepad.js';
 
 const cv = document.getElementById('screen');
 const g = new Gfx(cv);
@@ -13,7 +12,7 @@ let wm;
 function boot() {
   wm = new WM(g, boot);
   const exec = wm.open(new Executive());
-  wm.open(new Reader('README.TXT', fs.read('A:\\README.TXT')));
+  wm.open(new Notepad('A:\\README.TXT'));
   wm.open(new Clock());
   wm.focus(exec);
   window.wm = wm; // handy from the console
@@ -33,7 +32,7 @@ const pos = e => {
 };
 cv.addEventListener('pointerdown', e => {
   cv.focus(); cv.setPointerCapture(e.pointerId);
-  const [x, y] = pos(e); wm.move(x, y); wm.down(x, y); e.preventDefault();
+  const [x, y] = pos(e); wm.move(x, y); wm.down(x, y, e.shiftKey); e.preventDefault();
 });
 cv.addEventListener('pointermove', e => wm.move(...pos(e)));
 cv.addEventListener('pointerup', e => wm.up(...pos(e)));
@@ -46,10 +45,15 @@ let altAlone = false;
 addEventListener('keydown', e => {
   if (e.key === 'Alt') { altAlone = true; e.preventDefault(); return; }
   altAlone = false;
-  if (e.metaKey || e.ctrlKey) return;
+  if (e.metaKey || e.ctrlKey) { if (wm.shortcut(e)) e.preventDefault(); return; }
   if (wm.key(e)) e.preventDefault();
 });
 addEventListener('keyup', e => { if (e.key === 'Alt' && altAlone) { altAlone = false; wm.altMenu(); } });
 
-setInterval(() => wm.tick(), 200);
+// The system clipboard: Cmd/Ctrl+C, X and V reach the active window through these events.
+document.addEventListener('copy', e => { const t = wm.copy(false); if (t != null) { e.clipboardData.setData('text/plain', t); e.preventDefault(); } });
+document.addEventListener('cut', e => { const t = wm.copy(true); if (t != null) { e.clipboardData.setData('text/plain', t); e.preventDefault(); } });
+document.addEventListener('paste', e => { wm.paste(e.clipboardData.getData('text/plain')); e.preventDefault(); });
+
+setInterval(() => wm.tick(), 100);
 (function loop() { if (wm.dirty) wm.draw(); requestAnimationFrame(loop); })();

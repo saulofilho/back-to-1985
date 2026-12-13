@@ -10,7 +10,7 @@ THE EXECUTIVE
 - Drive A: is the system disk. It is write-protected.
 - Drive C: is your hard disk. What you put there stays in this browser.
 - Double-click a directory to go in, or .. to go back up.
-- Double-click a program to run it, or a text file to read it.
+- Double-click a program to run it, or a file to open it in its program.
 - The File menu copies, renames and deletes. Copy something from A: to C: to make it yours.
 - The View menu switches between short and long lists and changes the order.
 
@@ -24,9 +24,16 @@ THE KEYBOARD
 - Tab and Shift+Tab move between windows.
 - Alt or F10 opens the menu bar. Arrows move, Enter chooses, Esc closes.
 - In the Executive: arrows pick, Enter opens, Backspace goes up, Delete deletes, a letter jumps to the next name that starts with it.
-- In a text window: arrows, Page Up and Page Down scroll.
+- Cmd or Ctrl with C, X and V copies, cuts and pastes; with A selects all, with Z undoes, with S saves.
 
-This is version 0.2. The other programs arrive in later versions.
+THE ACCESSORIES
+- Notepad edits text files. Find is in the Search menu; F5 types the time and date.
+- Calculator: type numbers and + - * /, Enter for =, Esc to clear, @ for the square root.
+- Calendar keeps appointments by the hour. Page Up and Page Down change the day; the View menu shows the whole month. Try A:\SAMPLES\NOV1985.CAL.
+- Cardfile keeps a stack of index cards. F7 adds a card, F6 changes its index line, Page Up and Page Down flip through. Try A:\SAMPLES\CONTACTS.CRD.
+- Files on A: cannot be changed: Save offers to save a copy on C:.
+
+This is version 0.3. Paint, Write, Reversi and the Tour arrive in later versions.
 
 Inspired by the Windows 1.0 Features Demo (1985). Not affiliated with Microsoft. The type, icons and words here were made for this project.`;
 
@@ -77,3 +84,22 @@ To clear the disk, choose Format Data Disk from the Special menu.`;
 export const AUTOEXEC = `PROMPT $P$G
 PATH C:\\;A:\\
 BT1985`;
+
+// A cardfile of (made-up) contacts, saved the way Cardfile saves .CRD files.
+export const CONTACTS = JSON.stringify({ cards: [
+  { title: 'Almeida, R.', body: 'Sound Supply Co.\n14 Harbor Road\nPortland, ME 04101\n(207) 555-0148\n\nShips on Mondays.' },
+  { title: 'Bianchi, Lucia', body: 'Bianchi Records\n220 Elm Street\nChicago, IL 60610\n(312) 555-0193\n\nWants the spring price list.' },
+  { title: 'Doyle, Frank', body: 'Doyle & Sons Hi-Fi\n9 Mill Lane\nAustin, TX 78701\n(512) 555-0167' },
+  { title: 'Kim, Grace', body: 'Accountant\n(415) 555-0122\n\nQuarterly figures due on the 15th.' },
+  { title: 'Okafor, Ada', body: 'Okafor Audio\n71 Pine Avenue\nAtlanta, GA 30303\n(404) 555-0136\n\nOrdered 12 tape decks.' },
+  { title: 'Tanaka, Ken', body: 'Repairs\n(206) 555-0181\n\nFixes turntables. Closed Wednesdays.' },
+] });
+
+// A calendar file: appointments around November 20, 1985.
+export const PLANNER = JSON.stringify({
+  '1985-11-18': { 9: 'Staff meeting', 14: 'Call Sound Supply about deck order' },
+  '1985-11-19': { 10: 'Dentist', 15: 'Finish quarterly sales figures' },
+  '1985-11-20': { 9: 'New computers arrive', 12: 'Lunch with Grace Kim', 16: 'Try the mouse' },
+  '1985-11-21': { 11: 'Training in the small meeting room' },
+  '1985-11-22': { 9: 'Ship order to Okafor Audio', 17: 'Office party' },
+});

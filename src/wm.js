@@ -210,7 +210,7 @@ export class WM {
   }
 
   // ---- input -----------------------------------------------------------
-  down(x, y) {
+  down(x, y, shift = false) {
     this.mouse.down = true; this.dirty = true;
     if (this.ended) return this.restart();
     if (this.dlg) {
@@ -246,7 +246,7 @@ export class WM {
     if (inside(c.zoom, x, y)) return this.zoom(w);
     if (inside(c.client, x, y)) {
       this.drag = w;
-      w.app.onMouse?.('down', x - c.client.x, y - c.client.y, { dbl });
+      w.app.onMouse?.('down', x - c.client.x, y - c.client.y, { dbl, shift });
     }
   }
   move(x, y) {
@@ -318,7 +318,42 @@ export class WM {
     if (k === 'Tab') { this.cycle(e.shiftKey ? -1 : 1); return true; }
     return false;
   }
-  tick() { for (const w of this.wins) if (w.app.tick?.()) this.dirty = true; }
+  tick() {
+    for (const w of this.wins) if (w.app.tick?.()) this.dirty = true;
+    const on = Math.floor(performance.now() / 530) % 2 === 0;
+    if (on !== this.blinkOn) { this.blinkOn = on; if (this.active?.app.caret || this.dlg?.field) this.dirty = true; }
+  }
+
+  // ---- clipboard and shortcuts (Cmd/Ctrl + key) ----------------------------
+  setClip(text) {
+    this.clip = text;
+    navigator.clipboard?.writeText(text).catch(() => {});
+  }
+  shortcut(e) {
+    if (this.ended || this.dlg || this.menu) return false;
+    const a = this.active;
+    if (a?.rect && a.app.onShortcut?.(e)) { this.dirty = true; return true; }
+    return false;
+  }
+  // Returns the text that a Copy (or Cut) takes from the active window, or null.
+  copy(cut) {
+    if (this.ended || this.dlg || this.menu) return null;
+    const a = this.active?.app, t = cut ? a?.onCut?.() : a?.onCopy?.();
+    if (t == null || t === '') return null;
+    this.clip = t; this.dirty = true;
+    return t;
+  }
+  paste(text) {
+    if (this.ended || this.menu || !text) return;
+    this.clip = text; this.dirty = true;
+    const f = this.dlg?.field;
+    if (f) {
+      const s = text.replace(/\s+/g, ' ').slice(0, 64 - f.value.length), v = f.upper ? s.toUpperCase() : s;
+      f.value = f.value.slice(0, f.caret) + v + f.value.slice(f.caret); f.caret += v.length;
+      return;
+    }
+    if (!this.dlg && this.active?.rect) this.active.app.onPaste?.(text);
+  }
 
   // ---- session ---------------------------------------------------------
   end() { Object.assign(this, { ended: true, wins: [], active: null, zoomed: null, menu: null, dlg: null, dirty: true }); }

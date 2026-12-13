@@ -78,6 +78,11 @@ export class Gfx {
       if (e2 <= dx) { e += dx; y0 += sy; }
     }
   }
+  // Swap black and white inside a box (selections).
+  invert(x, y, w, h) {
+    const g = this.g; g.save(); g.globalCompositeOperation = 'difference';
+    g.fillStyle = '#fff'; g.fillRect(x, y, w, h); g.restore();
+  }
   bitmap(lines, x, y, map = { '#': 'k', o: 'w' }) {
     lines.forEach((r, j) => [...r].forEach((c, i) => { if (map[c]) this.fill(x + i, y + j, 1, 1, map[c]); }));
   }
