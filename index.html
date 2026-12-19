@@ -13,16 +13,37 @@
 <meta property="og:url" content="https://saulofilho.github.io/back-to-1985/">
 <meta property="og:image" content="https://saulofilho.github.io/back-to-1985/media/card.png">
 <meta name="twitter:card" content="summary_large_image">
+<link rel="stylesheet" href="vendor/cellframe/cellframe.css">
+<link rel="stylesheet" href="vendor/cellframe/themes.css">
+<script defer src="vendor/cellframe/cellframe.js"></script>
 <style>
   html, body { margin: 0; height: 100%; background: #000; }
   body { display: grid; place-items: center; overflow: hidden; }
   canvas { display: block; image-rendering: pixelated; cursor: none; touch-action: none; outline: none; }
+  /* the notice for small screens, drawn in text cells by Cellframe (vendor/cellframe) */
+  #over { position: fixed; inset: 0; background: transparent; --cf-size: 13px; }
+  #over:not(.on) { pointer-events: none; }
   /* until the script sizes it: never wider than the screen, so phones keep their own width */
   canvas { width: min(100vw, 640px); height: auto; }
 </style>
 </head>
 <body>
 <canvas id="screen" width="640" height="350" tabindex="0" aria-label="Back to 1985 desktop"></canvas>
+<div id="over" class="cf-desk" data-cf-theme="back-to-1985">
+<pre class="tui" id="notice" data-tui="window" data-title="Back to 1985" data-close data-shadow data-modal data-x="center" data-y="center" hidden>
+This desktop of 1985 wants a mouse,
+a keyboard and 640 × 350 pixels.
+Here it runs shrunk to fit: tap to
+point, tap twice to open.
+---
+Tap a window to make it the active
+one. Typing needs a keyboard.
+TOUR.EXE plays the whole system on
+its own, with music.
+
+::center <button data-tui="button" data-hotkey="s" data-default data-tui-close>Start</button>  <button data-tui="button" data-hotkey="t" id="notice-tour" data-tui-close>Tour</button>
+</pre>
+</div>
 <script type="module" src="src/main.js"></script>
 <noscript><p style="color:#aaa;font:16px monospace;text-align:center">Back to 1985 needs JavaScript to boot.</p></noscript>
 </body>

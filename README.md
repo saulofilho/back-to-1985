@@ -24,7 +24,9 @@ is a trademark of Microsoft; this project is not affiliated with Microsoft.
 
 Both GIFs are cut from the Tour, which plays the whole system on its own: double-click
 `TOUR.EXE`. It works best with a mouse and a keyboard; on a phone it runs, shrunk to fit,
-but typing needs a keyboard.
+but typing needs a keyboard. On a small or touch screen a notice window says so
+first, with a button that starts the Tour (add `?notice` to the address to see it
+anywhere).
 
 ## What is inside (version 1.0)
 
@@ -97,7 +99,9 @@ but typing needs a keyboard.
 
 ## Run it yourself
 
-There is no build step: the page is plain ES modules. Any static server works. From this
+There is no build step: the page is plain ES modules. The notice for small screens is drawn
+with [Cellframe](https://github.com/saulofilho/cellframe), our own TUI kit, copied into
+`vendor/cellframe/` in its Back to 1985 theme; everything else is the canvas. Any static server works. From this
 folder:
 
 ```bash
@@ -109,7 +113,7 @@ Then open <http://localhost:8997/>. GitHub Pages serves the same files from `mai
 ## Layout
 
 ```
-index.html          the page: one canvas
+index.html          the page: one canvas, and the notice for small screens
 favicon.svg         the tab icon
 media/              the GIFs and pictures in this README, recorded from the canvas
 src/font.js         the hand-drawn bitmap font
@@ -123,6 +127,7 @@ src/bitmap.js       1-bit pictures for Paint: patterns, lines, shapes, fill, tex
 src/samples.js      the sample picture on drive A:
 src/screens.js      the EGA boot screen, wordmark and credits
 src/tour.js         the Tour: a scripted pointer that drives the real system
+vendor/cellframe/   the TUI kit that draws the notice for small screens
 src/music.js        the Tour's original tune, in Web Audio
 src/fs.js           virtual file system: drive A: (built in) and C: (localStorage)
 src/texts.js        the text files on the disks
