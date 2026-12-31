@@ -1,0 +1,18 @@
+{
+  "id": "/back-to-1985/",
+  "name": "Back to 1985",
+  "short_name": "Back to 1985",
+  "description": "An ode to the windowing desktop of 1985, built from scratch for the browser: tiled windows, Notepad, Paint, Write, Reversi and a Tour that plays on its own.",
+  "lang": "en",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#000000",
+  "theme_color": "#000000",
+  "categories": ["entertainment"],
+  "icons": [
+    { "src": "icons/192.png", "sizes": "192x192", "type": "image/png" },
+    { "src": "icons/512.png", "sizes": "512x512", "type": "image/png" },
+    { "src": "icons/mask.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+  ]
+}

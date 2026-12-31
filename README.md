@@ -97,6 +97,10 @@ anywhere).
 | Arrows + Enter (Reversi) | Pick a square and play |
 | M (Tour) | Music on or off; any other key leaves the Tour |
 
+## Install it
+
+Back to 1985 is an app: install it from the browser menu ("Install", or "Add to Home Screen" on a phone) and it opens in its own window, also without internet. `sw.js` lists the files it keeps; it is generated, and needs a rebuild when a file is added, renamed or removed.
+
 ## Run it yourself
 
 There is no build step: the page is plain ES modules. The notice for small screens is drawn
